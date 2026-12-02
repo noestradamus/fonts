@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Koburi こぶり — 書体見本</title>
+  <style>
+    @font-face {
+      font-family: "Koburi";
+      src: url("./fonts/Koburi-Variable.woff2") format("woff2"),
+           url("./fonts/Koburi-Variable.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --paper: #fff;
+      --ink: #000;
+      --red: #f00;
+      --weight: 400;
+      --roundness: 50;
+      --size: 52px;
+      --type: "Koburi", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--type);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+    textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    ::selection { color: var(--ink); background: var(--red); }
+    .shell { width: min(1320px, 91%); margin: 0 auto; }
+    .masthead { border-bottom: 1px solid var(--ink); }
+    .masthead-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .seal {
+      display: grid; place-items: center; width: 32px; height: 32px; padding-bottom: 3px;
+      background: var(--red); color: var(--paper); border-radius: 6px;
+      font-size: 26px; font-weight: 700; line-height: 1; font-variation-settings: "ROND" 100;
+    }
+    .brand-word { font-weight: 660; font-size: 29px; line-height: 1; letter-spacing: -.06em; }
+    nav { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 38px); font-size: 13px; font-weight: 550; }
+    nav a:hover, .reset:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+    .download { border: 1px solid var(--ink); padding: 8px 13px; border-radius: 50px; white-space: nowrap; }
+    .download:hover { background: var(--ink); color: var(--paper); }
+    .download b { font-size: 16px; margin-left: 5px; font-weight: 500; }
+    .hero {
+      display: grid; grid-template-columns: 1.17fr .83fr; align-items: center;
+      gap: clamp(28px, 5vw, 90px); padding: clamp(32px, 4vw, 62px) 0;
+    }
+    .hero-copy { min-width: 0; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 18px;
+      font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--red); }
+    h1 {
+      font-size: clamp(56px, 7.8vw, 110px); font-weight: 595; letter-spacing: -.085em;
+      line-height: 1.11; margin: 0 0 21px -.065em; font-variation-settings: "ROND" 78;
+    }
+    h1 span { display: block; white-space: nowrap; }
+    h1 .title-accent { color: var(--red); }
+    .intro { font-weight: 425; max-width: 33em; line-height: 1.85; font-size: clamp(13px, 1.05vw, 16px); margin: 0; }
+    .glyph-view { margin: 0; min-width: 0; background: var(--paper); border: 1px solid var(--ink); }
+    .glyph-frame {
+      overflow: hidden; isolation: isolate; position: relative; height: clamp(240px, 24vw, 335px);
+      display: grid; place-items: center; container-type: size;
+    }
+    .glyph-frame::before, .glyph-frame::after {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+    }
+    .glyph-frame::before {
+      inset-inline: 0; top: 50%; height: 1px; border-inline: 12px solid var(--ink);
+    }
+    .glyph-frame::after {
+      inset-block: 0; left: 50%; width: 1px; border-block: 12px solid var(--ink);
+    }
+    .glyph-frame > .glyph {
+      color: var(--red); display: block; font-size: min(23vw, 280px); font-size: min(87cqh, 79cqw);
+      line-height: 1; white-space: nowrap; text-align: center;
+    }
+    .glyph, .variable { font-weight: var(--weight); font-variation-settings: "wght" var(--weight), "ROND" var(--roundness); }
+    .glyph-ident { position: absolute; left: 13px; top: 11px; color: var(--ink); font: 10px/1.2 ui-monospace, monospace; letter-spacing: .06em; }
+    .glyph-caption {
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 13px;
+      border-top: 1px solid var(--ink); gap: 8px; font-size: 12px;
+    }
+    .glyph-caption > span { font-weight: 500; }
+    .glyph-choices { display: flex; align-items: center; gap: 3px; }
+    .glyph-choice {
+      min-width: 31px; height: 28px; padding: 0 6px; cursor: pointer;
+      border: 0; border-radius: 3px; background: transparent; color: var(--ink);
+    }
+    .glyph-choice:hover { background: var(--red); color: var(--ink); }
+    .glyph-choice[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+    .section { border-top: 1px solid var(--ink); padding: 29px 0 40px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 23px; }
+    h2 { margin: 0; font-size: clamp(25px, 2.3vw, 35px); font-weight: 570; letter-spacing: -.055em; line-height: 1.2; }
+    .en { display: inline-block; margin-left: .75em; font-size: 13px; font-weight: 450; color: var(--ink); letter-spacing: -.01em; }
+    .reset {
+      padding: 5px 0; border: 0; background: transparent; color: var(--ink); font-size: 12px; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 4px;
+    }
+    .controls {
+      display: grid; grid-template-columns: 1fr 1fr .72fr;
+      gap: clamp(20px, 4vw, 64px); padding: 0 0 21px;
+    }
+    .control { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; row-gap: 7px; min-width: 0; }
+    .control label, .text-label, .sample-select label { font-size: 12px; font-weight: 550; }
+    .control label span { margin-left: 6px; font: 10px/1 ui-monospace, monospace; color: var(--ink); }
+    output { font-variant-numeric: tabular-nums; font-size: 13px; }
+    .control input { width: 100%; grid-column: 1 / -1; height: 23px; cursor: pointer; margin: 0; accent-color: var(--red); }
+    input[type="range"] { appearance: none; -webkit-appearance: none; background: transparent; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, var(--red) var(--fill), var(--ink) var(--fill)); }
+    input[type="range"]::-moz-range-track { height: 3px; background: var(--ink); }
+    input[type="range"]::-moz-range-progress { height: 3px; background: var(--red); }
+    input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--red); margin-top: -6px; }
+    input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: var(--red); }
+    .writing-box { background: var(--paper); border: 1px solid var(--ink); padding: 15px clamp(15px, 2vw, 31px) 17px; }
+    .writing-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .text-label { color: var(--ink); }
+    .sample-select { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+    .sample-select::after {
+      content: ""; pointer-events: none; position: absolute; right: 8px; top: 50%;
+      width: 6px; height: 6px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+      transform: translateY(-70%) rotate(45deg);
+    }
+    .sample-select option { color: var(--ink); background: var(--paper); }
+    .sample-select select { appearance: none; max-width: 13em; border: 1px solid var(--ink); background: transparent; border-radius: 3px; font-size: 12px; padding: 3px 21px 3px 6px; cursor: pointer; }
+    @supports (appearance: base-select) {
+      .sample-select select, .sample-select select::picker(select) { appearance: base-select; }
+      .sample-select select::picker-icon { display: none; }
+      .sample-select select::picker(select) {
+        padding: 2px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+        box-shadow: none;
+      }
+      .sample-select option { padding: 4px 8px; }
+      .sample-select option:checked { background: var(--ink); color: var(--paper); }
+      .sample-select option:is(:hover, :focus-visible) { background: var(--red); color: var(--ink); }
+      .sample-select option[hidden] { display: none; }
+    }
+    textarea {
+      display: block; resize: vertical; width: 100%; margin: 12px 0 0; padding: 0 2px;
+      background: transparent; border: 0; border-radius: 0; font-family: var(--type);
+      font-size: var(--size); line-height: 1.53; letter-spacing: -.035em;
+      min-height: 1.65em; caret-color: var(--red); overflow-y: hidden;
+    }
+    .library { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 68px); }
+    .sheet { min-width: 0; border-top: 1px solid var(--ink); padding: 16px 0 25px; }
+    .sheet h3 { margin: 0 0 13px; font-size: 13px; font-weight: 550; }
+    .sheet p { margin: 0; font-size: clamp(24px, 2.75vw, 43px); line-height: 1.5; letter-spacing: .015em; overflow-wrap: anywhere; }
+    .sheet .small-glyphs { margin-top: 10px; font-size: clamp(17px, 1.65vw, 24px); line-height: 1.65; }
+    .sheet .latin { letter-spacing: -.028em; }
+    .colophon { border-top: 1px solid var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 28px; font-size: 11px; color: var(--ink); }
+    .colophon a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 1600px) { .hero { padding: 65px 0; } }
+    @media (max-width: 740px) {
+      .masthead-inner { min-height: 60px; }
+      nav { font-size: 12px; gap: 15px; }
+      .brand-word { font-size: 25px; }
+      .seal { width: 28px; height: 28px; font-size: 22px; }
+      .hero { gap: 20px; grid-template-columns: 1.08fr .92fr; padding: 33px 0; }
+      h1 { font-size: 7.75vw; }
+      .glyph-frame { height: clamp(175px, 30vw, 225px); }
+      .intro { font-size: 12px; }
+      .eyebrow { margin-bottom: 13px; font-size: 10px; }
+      .controls { gap: 20px; }
+    }
+    @media (max-width: 540px) {
+      .shell { width: 91.5%; }
+      .masthead-inner { gap: 10px; }
+      .brand { gap: 6px; }
+      nav { gap: 12px; }
+      nav .download { padding: 5px 8px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 30px 0; }
+      h1 { font-size: clamp(60px, 13.4vw, 73px); margin-bottom: 15px; }
+      .hero .intro { max-width: 29em; }
+      .glyph-frame { height: 190px; }
+      .glyph-choice { height: 32px; min-width: 36px; }
+      .section { padding: 23px 0 29px; }
+      .section-heading { margin-bottom: 19px; }
+      .en { margin-left: .5em; font-size: 12px; }
+      .controls { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 7px; padding-bottom: 15px; }
+      .size-control { grid-column: 1/-1; grid-template-columns: auto 1fr auto; gap: 10px; }
+      .size-control input { grid-column: 2; grid-row: 1; }
+      .size-control output { grid-column: 3; grid-row: 1; }
+      .size-control label span { display: none; }
+      .library { grid-template-columns: 1fr; }
+      .sheet p { font-size: 28px; }
+      .text-label, .sample-select label, .sample-select select { font-size: 11px; }
+    }
+    @media (max-width: 365px) {
+      .brand-word { font-size: 22px; }
+      nav { gap: 9px; font-size: 11px; }
+      .sample-select { gap: 4px; }
+    }
+    @media print {
+      body { background: var(--paper); }
+      .shell { width: 96%; }
+      nav, .reset, .controls, .sample-select, .glyph-choices, .colophon a { display: none; }
+      .glyph-frame { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .sheet, .glyph-view, .writing-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="Koburi トップ"><span class="seal" aria-hidden="true">こ</span><span class="brand-word" lang="en">Koburi</span></a>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#tester">試し書き</a><a href="#specimens">文字見本</a>
+        <a class="download" href="./fonts/Koburi-Variable.ttf" download aria-label="Koburi を TTF 形式でダウンロード">TTF <b aria-hidden="true">↓</b></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">こぶり 書体見本</p>
+        <h1 id="hero-title"><span>文字に、</span><span class="title-accent">まるみを。</span></h1>
+        <p class="intro">Koburi は、太さと角の丸みを調整できる日本語書体です。<br>かな、漢字、欧文をまぜて試せます。</p>
+      </div>
+      <figure class="glyph-view">
+        <div class="glyph-frame">
+          <span class="glyph-ident" id="unicode">U+3042</span>
+          <span class="glyph" id="large-glyph" aria-hidden="true">あ</span>
+        </div>
+        <figcaption class="glyph-caption">
+          <span>字形の拡大</span>
+          <div class="glyph-choices" role="group" aria-label="拡大する文字">
+            <button class="glyph-choice" type="button" aria-pressed="true">あ</button>
+            <button class="glyph-choice" type="button" aria-pressed="false">ヌ</button>
+            <button class="glyph-choice" type="button" aria-pressed="false">永</button>
+            <button class="glyph-choice" type="button" aria-pressed="false" lang="en">a</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="section" id="tester" aria-labelledby="tester-title">
+      <div class="section-heading">
+        <h2 id="tester-title">試し書き<span class="en" lang="en">Type tester</span></h2>
+        <button class="reset" type="button" id="reset">設定を戻す</button>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="weight">太さ<span lang="en">wght</span></label><output for="weight" id="weight-value">400</output>
+          <input id="weight" type="range" min="100" max="900" step="1" value="400" style="--fill:37.5%">
+        </div>
+        <div class="control">
+          <label for="roundness">丸み<span lang="en">ROND</span></label><output for="roundness" id="roundness-value">50</output>
+          <input id="roundness" type="range" min="0" max="100" step="1" value="50" style="--fill:50%">
+        </div>
+        <div class="control size-control">
+          <label for="size">文字サイズ<span lang="en">px</span></label><output for="size" id="size-value">52</output>
+          <input id="size" type="range" min="16" max="96" step="1" value="52" style="--fill:45%">
+        </div>
+      </div>
+      <div class="writing-box">
+        <div class="writing-bar">
+          <label class="text-label" for="sample">自由入力</label>
+          <div class="sample-select"><label for="presets">例文</label>
+            <select id="presets">
+              <option value="kanamachi">街の風景</option>
+              <option value="coffee">和欧混植</option>
+              <option value="dense">画数の多い漢字</option>
+              <option value="marks">約物と濁点</option>
+              <option value="custom" hidden>自由入力</option>
+            </select>
+          </div>
+        </div>
+        <textarea class="variable" id="sample" rows="1" spellcheck="false" aria-label="試し書きのテキスト">春の窓辺と、猫のひげ。</textarea>
+      </div>
+    </section>
+    <section class="section" id="specimens" aria-labelledby="specimens-title">
+      <div class="section-heading"><h2 id="specimens-title">文字見本<span class="en" lang="en">Character samples</span></h2></div>
+      <div class="library">
+        <article class="sheet">
+          <h3>ひらがな</h3>
+          <p class="variable">あいうえお　かきくけこ<br>さしすせそ　たちつてと</p>
+          <p class="small-glyphs variable">なにぬねの　はひふへほ　まみむめも<br>やゆよ　らりるれろ　わをん　ぎゃぴょっ</p>
+        </article>
+        <article class="sheet">
+          <h3>カタカナ</h3>
+          <p class="variable">アイウエオ　カキクケコ<br>サシスセソ　タチツテト</p>
+          <p class="small-glyphs variable">ナニヌネノ　ハヒフヘホ　マミムメモ<br>ヤユヨ　ラリルレロ　ワヲン　ヴァピュッ</p>
+        </article>
+        <article class="sheet">
+          <h3>漢字</h3>
+          <p class="variable">永字八法　花鳥風月<br>薔薇　檸檬　麒麟</p>
+          <p class="small-glyphs variable">読む、書く、観察する。四季折々の風景を記録する。</p>
+        </article>
+        <article class="sheet">
+          <h3>欧文・数字・約物</h3>
+          <p class="variable latin" lang="en">Hamburgefontsiv<br>0123456789 &amp;!?%</p>
+          <p class="small-glyphs variable">喫茶「Koburi」　Open 9:30–18:00</p>
+        </article>
+      </div>
+    </section>
+    <footer class="colophon"><span>Koburi こぶり</span><a href="#top">ページの先頭へ ↑</a></footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const sample = document.getElementById('sample');
+    const presets = document.getElementById('presets');
+    const samples = {
+      kanamachi: '春の窓辺と、猫のひげ。',
+      coffee: '神保町で Coffee & Books、午後3時。',
+      dense: '薔薇と檸檬、鬱蒼とした森。',
+      marks: '「カフェ・オレ、ひとつ！」と、ぴょん。'
+    };
+    const controls = ['weight', 'roundness', 'size'].map(id => document.getElementById(id));
+    function fitText() {
+      sample.style.height = 'auto';
+      sample.style.height = (sample.scrollHeight + 1) + 'px';
+    }
+    function update(input) {
+      const { id, value, min, max } = input;
+      root.style.setProperty('--' + id, value + (id === 'size' ? 'px' : ''));
+      input.style.setProperty('--fill', (100 * (value - min) / (max - min)) + '%');
+      document.getElementById(id + '-value').value = value;
+      fitText();
+    }
+    controls.forEach(input => input.addEventListener('input', () => update(input)));
+    document.getElementById('reset').addEventListener('click', () => {
+      controls.forEach(input => {
+        input.value = input.defaultValue;
+        update(input);
+      });
+    });
+    presets.addEventListener('change', () => {
+      if (Object.hasOwn(samples, presets.value)) sample.value = samples[presets.value];
+      fitText();
+    });
+    sample.addEventListener('input', () => {
+      presets.value = 'custom';
+      fitText();
+    });
+    const choices = [...document.querySelectorAll('.glyph-choice')];
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
+        const glyph = button.textContent;
+        document.getElementById('large-glyph').textContent = glyph;
+        document.getElementById('unicode').textContent = 'U+' + glyph.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+      });
+    }
+    window.addEventListener('resize', fitText);
+    if (document.fonts) document.fonts.ready.then(fitText);
+    fitText();
+  </script>
+</body>
+</html>
